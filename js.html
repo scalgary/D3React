@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <body>
+    <p id="text">Click the button!</p>
+    <button onclick="document.getElementById('text').style.color = 'blue'">
+      Turn blue
+    </button>
+
+    <p id="greeting">Hello!</p>
+
+    <script>
+   
+      document.getElementById("greeting").textContent="test"
+
+    </script>
+
+    <p id="text2">Click the button to style me!</p>
+    <button id="btn">Style the paragraph</button>
+
+    <script>
+      document.getElementById("btn").addEventListener("click", function () {
+        const text = document.getElementById("text2");
+        text.style.border = "2px solid teal";
+        text.style.backgroundColor = "#e0f7fa";
+        text.style.padding = "12px";
+      });
+    </script>
+
+
+
+
+  </body>
+</html>
