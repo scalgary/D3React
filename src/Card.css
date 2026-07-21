@@ -1,0 +1,45 @@
+.card {
+  border: 2px solid var(--type-color);
+  border-radius: 8px;
+  padding: 12px;
+  width: 220px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px var(--type-color);
+}
+
+.card-title {
+  text-align: center;
+  color: var(--type-color);
+}
+
+.card-image-wrapper {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--type-color) 25%, white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.card-image {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+}
+
+.card-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.card-stat {
+  text-align: center;
+}

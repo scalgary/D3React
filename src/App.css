@@ -1,5 +1,22 @@
 #header { color: red; font-size: 2em; padding-top: 20px;}
 
+body {
+  background-color: #f3e9f7; /* soft pastel lavender */
+
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  #header {
+    font-size: 1.5em;
+    padding-top: 12px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 260px;
+  }
+}
 .sort-dropdown {
   padding: 8px 12px;
   border-radius: 8px;
@@ -51,12 +68,15 @@
   transform: translateY(-2px);
 }
 
-.card {
-  transition: all 0.2s ease;
-  cursor: pointer;
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 20px;
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 16px var(--shadow-color);
+@media (max-width: 768px) {
+  .cards-container {
+    justify-content: center;
+  }
 }

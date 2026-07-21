@@ -63,7 +63,7 @@ const sortedPokemons = [...filteredPokemons].sort((a, b) => {
 Pokemon Explorer
         </div>
 
-<div style={{ display: "flex", gap: 16, padding: 20 }}>
+<div style={{ display: "flex", flexWrap: "wrap", gap: 16, padding: 20 }}>
   <button
     className={`type-button ${selectedType === "All" ? "selected" : ""}`}
     style={{ backgroundColor: "grey",  color: "white"}}
@@ -91,7 +91,7 @@ Pokemon Explorer
 
 
 
-<div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+<div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
   <label htmlFor="sort-select">Sort by:</label>
   <select
     id="sort-select"
@@ -109,7 +109,7 @@ Pokemon Explorer
 
 
 
-<div style={{ display: "flex", flexWrap: "wrap", gap: 24, padding: 20 }}>
+<div className="cards-container">
       {sortedPokemons.map((p) =>
       <Card
   title={p.name}
