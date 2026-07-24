@@ -1,0 +1,108 @@
+
+.theme-blue {
+  --bar: #90b0f0;
+  --bar-hover: #2f6bff;
+  --text: #1f2937;
+  --text-muted: #806b72;
+  --grid: #c5c8ce;
+  --axis: #9ca3af;
+  --tooltip-bg: #2f6bff;
+  --tooltip-text: #ffffff;
+  --font: "Inter", system-ui, sans-serif;
+  --text-outside:#2f6bff;
+
+}
+
+.theme-dark {
+  --bar: #4b5563;
+  --bar-hover: #f59e0b;
+  --text: #f9fafb;
+  --text-muted: #9ca3af;
+  --grid: #374151;
+  --axis: #6b7280;
+  --tooltip-bg: #111827;
+  --tooltip-text: #ffffff;
+  --font: "Inter", system-ui, sans-serif;
+}
+
+.barplot-bar {
+  fill: var(--bar);
+  transition: fill 0.25s;
+}
+.barplot-bar:hover {
+  /* 80% de la couleur de base + 20% de noir → version plus foncée */
+  /* fill: color-mix(in srgb, var(--bar) 80%, black);  */
+  /* filter: brightness(0.95);   <1 = plus foncé, >1 = plus clair */
+  fill: var(--bar-hover);
+
+}
+
+.barplot-label {
+  fill: var(--text-muted);
+  font-family: var(--font);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: font-size 0.15s, font-weight 0.15s, fill 0.15s;
+}
+.barplot-label,
+.barplot-value {
+  pointer-events: none; /* laisse le hover passer au rect */
+}
+.barplot-value {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.barplot-value.inside {
+  fill: var(--tooltip-text);
+}
+.barplot-value.outside {
+  fill: var(--text-outside);
+}
+.barplot-row:hover .barplot-label {
+  font-size: 16px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+.xaxis {
+  stroke: var(--axis);
+  stroke-width: 1px;
+}
+
+.gridline {
+  stroke: var(--grid);
+  stroke-width: 2px;
+  stroke-dasharray: 3 3;
+}
+
+.tooltipbox {
+  position: absolute;
+  background-color: var(--tooltip-bg);
+  color: white;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-family: var(--font);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  pointer-events: none; /* ignore les événements de la souris */
+}
+
+.barplot-chart {
+  position: relative;
+  font-family: var(--font);
+}
+
+
+
+
+
+.axis-tick line {
+  stroke: var(--axis);
+  stroke-width: 1px;
+}
+.axis-tick-label {
+  fill: var(--text-muted);
+  font-size: 12px;
+}

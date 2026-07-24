@@ -1,132 +1,104 @@
 import { useState } from 'react'
 
 import './App.css'
-import Badge from "./Badge";
-import Card from "./Card";
-import { typeColors } from './typeColors';
-
+import { CountryCard, RectangleCard } from "./CardStudents";
 // // `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`
-
+import * as d3 from "d3";
+import Barplot_D3 from "./Barplot_D3";
+import Barplot_D32 from './Barplot_D32';
+import Barplot_D33 from './Barplot_D33';
+import { testData } from './data/testData';
+import "./theme.css"
 function App() {
-const pokemons = [
-  { id: 1, name: "Bulbasaur", type: "Grass", hp: 45, attack: 49 },
-  { id: 4, name: "Charmander", type: "Fire", hp: 39, attack: 52 },
-  { id: 7, name: "Squirtle", type: "Water", hp: 44, attack: 48 },
-  { id: 25, name: "Pikachu", type: "Electric", hp: 35, attack: 55 },
-  { id: 6, name: "Charizard", type: "Fire", hp: 78, attack: 84 },
-  { id: 9, name: "Blastoise", type: "Water", hp: 79, attack: 83 },
-  { id: 3, name: "Venusaur", type: "Grass", hp: 80, attack: 82 },
-  { id: 150, name: "Mewtwo", type: "Psychic", hp: 106, attack: 110 },
-  { id: 39, name: "Jigglypuff", type: "Normal", hp: 115, attack: 45 },
-  { id: 143, name: "Snorlax", type: "Normal", hp: 160, attack: 110 },
-  { id: 94, name: "Gengar", type: "Ghost", hp: 60, attack: 65 },
-  { id: 131, name: "Lapras", type: "Water", hp: 130, attack: 85 },
-  { id: 133, name: "Eevee", type: "Normal", hp: 55, attack: 55 },
-  { id: 149, name: "Dragonite", type: "Dragon", hp: 91, attack: 134 },
-  { id: 59, name: "Arcanine", type: "Fire", hp: 90, attack: 110 },
-  { id: 65, name: "Alakazam", type: "Psychic", hp: 55, attack: 50 },
-  { id: 68, name: "Machamp", type: "Fighting", hp: 90, attack: 130 },
-  { id: 76, name: "Golem", type: "Rock", hp: 80, attack: 120 },
-  { id: 130, name: "Gyarados", type: "Water", hp: 95, attack: 125 },
-  { id: 148, name: "Dragonair", type: "Dragon", hp: 61, attack: 84 },
+const newtestData = [
+  { newcountry: "USA", newstudents: 68 },
+  { newcountry: "France", newstudents: 21 },
+  { newcountry: "Germany", newstudents: 20 },
+  { newcountry: "Spain", newstudents: 10 },
+  { newcountry: "Brazil", newstudents: 4 },
 ];
 
-const [sortOption, setSortOption] = useState("alphabetical");
-const [selectedType, setSelectedType] = useState("All");
+const data = [
+  { country: "United States", students: 68 },
+  { country: "France", students: 21 },
+  { country: "United Kingdom", students: 21 },
+  { country: "Germany", students: 20 },
+  { country: "Switzerland", students: 13 },
+  { country: "Spain", students: 10 },
+  { country: "Netherlands", students: 9 },
+  { country: "India", students: 9 },
+  { country: "Singapore", students: 8 },
+  { country: "Ireland", students: 8 },
+  { country: "Sweden", students: 7 },
+  { country: "Australia", students: 7 },
+  { country: "Canada", students: 6 },
+  { country: "Finland", students: 5 },
+  { country: "Mexico", students: 4 },
+  { country: "Brazil", students: 4 },
+  { country: "Saudi Arabia", students: 3 },
+  { country: "Romania", students: 3 },
+  { country: "Philippines", students: 3 },
+  { country: "New Zealand", students: 3 },
+];
 
 
-// Option retrun type
-const return_type = (n) => {
-  return n.type;
-};
-const return_alltypes = pokemons.map(return_type);
-const distinct_types = [...new Set(return_alltypes)];
-// filtered Pokemons by type
-const filteredPokemons = selectedType === "All"
-  ? pokemons
-  : pokemons.filter((p) => p.type === selectedType);
-// sorted the filtered pokemomns
-const sortedPokemons = [...filteredPokemons].sort((a, b) => {
-  if (sortOption === "alphabetical") return a.name.localeCompare(b.name);
-  if (sortOption === "hp-asc") return a.hp - b.hp;
-  if (sortOption === "hp-desc") return b.hp - a.hp;
-  if (sortOption === "attack-asc") return a.attack - b.attack;
-  if (sortOption === "attack-desc") return b.attack - a.attack;
-  return 0;
-});
-// Sprite image URL pattern:
-// `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`
+// build scale once, from the data
+const xScale = d3.scaleLinear()
+  .domain([0, d3.max(data, (d) => d.students)])  // 0 → max value
+  .range([0, 300]);                               // 0 → 300px (max bar length)
   return (
     <>
 
         <div id="header">
-Pokemon Explorer
+Students Explorer
         </div>
 
-<div style={{ display: "flex", flexWrap: "wrap", gap: 16, padding: 20 }}>
-  <button
-    className={`type-button ${selectedType === "All" ? "selected" : ""}`}
-    style={{ backgroundColor: "grey",  color: "white"}}
-    onClick={() => setSelectedType("All")}
-  >
-    All
-  </button>
+ {/* <div style={{ gap: 16, padding: 20 }}>
 
-{distinct_types.map((type) => (
-  <button
-    key={type}
-    className={`type-button ${selectedType === type ? "selected" : ""}`}
-    style={{
-      backgroundColor: selectedType === type ? typeColors[type] : "white",
-      color: selectedType === type ? "white" : typeColors[type],
-      borderColor: typeColors[type],
-    }}
-    onClick={() => setSelectedType(type)}
-  >
-    {type}
-  </button>
+  {data.map((p) => (
+  <div key={p.country}>
+    {p.country}
+    {p.students}
+  </div>
 ))}
-</div>
 
 
 
 
-<div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-  <label htmlFor="sort-select">Sort by:</label>
-  <select
-    id="sort-select"
-    value={sortOption}
-    onChange={(e) => setSortOption(e.target.value)}
-    className="sort-dropdown"
-  >
-    <option value="alphabetical">Alphabetical</option>
-    <option value="hp-asc">HP ↑</option>
-    <option value="hp-desc">HP ↓</option>
-    <option value="attack-asc">Attack ↑</option>
-    <option value="attack-desc">Attack ↓</option>
-  </select>
-</div>
+</div> */}
 
+{/* <div style={{ display: "flex", flexDirection: "column", gap: 2, padding: 50 }}>
+  {data.map((p) => (
+    <div key={p.country} style={{ display: "flex", gap: 12 }}>
+      <CountryCard word={p.country} />
+      <RectangleCard xvalue={xScale(p.students)} value={p.students} />
+    </div>
+  ))}
+</div> */}
+{/* <Barplot_D3 data={data} /> */}
 
+    <div style={{ display: "flex", gap: 24, alignItems: "flex-start" }}>
+      <div>
+        <h3>Before</h3>
+        <Barplot_D32 data={data} width={400} />
+      </div>
+      <div className='theme-blue'>
+        <h3>After</h3>
+        <Barplot_D33 data={data}  width={400} labelKey="country" valueKey="students" />
+      </div>
 
-<div className="cards-container">
-      {sortedPokemons.map((p) =>
-      <Card
-  title={p.name}
-  image={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${p.id}.png`}
-  attack={p.attack}
-  hp={p.hp}
-  type={p.type}
-  
-/>)}
-
-
-          </div>
+          <div className='theme-dark'>
+        <h3>After</h3>
+        <Barplot_D33 data={data}  width={400} labelKey="country" valueKey="students" />
+      </div>
+    </div>
 
 
 
     </>
   )
 }
+
+
 
 export default App
